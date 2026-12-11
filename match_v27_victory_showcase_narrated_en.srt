@@ -1,0 +1,431 @@
+1
+00:00:00,370 --> 00:00:04,848
+What happens when you drop a Decision Model into a live eight-player Golden Spatula match?
+
+2
+00:00:04,848 --> 00:00:09,836
+Thirty-nine minutes, just eight cloud calls, zero errors—and a Level-10 win.
+
+3
+00:00:10,860 --> 00:00:12,170
+Turn 3, first call.
+
+4
+00:00:12,170 --> 00:00:15,718
+The model scouts the lobby, spots two players contesting our opener
+
+5
+00:00:15,718 --> 00:00:17,961
+and pivots cleanly into open Dual Summon.
+
+6
+00:00:20,560 --> 00:00:24,874
+Why use an auto-battler—and why a Decision Model instead of a general LLM?
+
+7
+00:00:24,874 --> 00:00:26,218
+Every 30 seconds
+
+8
+00:00:26,218 --> 00:00:31,026
+Golden Spatula forces tough trade-offs between saving health and hitting 50-gold interest
+
+9
+00:00:31,026 --> 00:00:34,502
+all while tracking an eight-player shared pool and Augment spikes.
+
+10
+00:00:34,502 --> 00:00:37,764
+It's a test of constrained judgment, not prose.
+
+11
+00:00:37,764 --> 00:00:42,626
+General LLMs hallucinate and take five to ten seconds to respond, risking timeouts.
+
+12
+00:00:42,626 --> 00:00:45,820
+Our Decision Model picks from a closed set of legal actions
+
+13
+00:00:45,820 --> 00:00:51,360
+zero hallucinations, 2.5-second average latency, fully observable and replayable.
+
+14
+00:00:53,360 --> 00:00:56,278
+Turn 7, still undefeated at 100 HP.
+
+15
+00:00:56,278 --> 00:00:58,458
+To keep the local engine from over-rolling
+
+16
+00:00:58,458 --> 00:01:01,492
+the model locks econ mode and builds toward 50 gold.
+
+17
+00:01:02,620 --> 00:01:05,286
+Early on, we actually finished dead last.
+
+18
+00:01:05,286 --> 00:01:09,598
+Even with 39 comp guides, screen tapping took nearly five seconds per move
+
+19
+00:01:09,598 --> 00:01:11,590
+leaving 95 gold unspent.
+
+20
+00:01:11,590 --> 00:01:13,455
+Execution speed was the bottleneck.
+
+21
+00:01:14,920 --> 00:01:16,030
+Watch Turn 9.
+
+22
+00:01:16,030 --> 00:01:20,517
+In under two seconds, the model picks "Keep Native"—deliberately staying hands-off.
+
+23
+00:01:21,820 --> 00:01:26,814
+That's the breakthrough: macro strategy in the cloud, micro execution on-device.
+
+24
+00:01:26,814 --> 00:01:32,892
+Our native C++ engine handles shops and positioning—spending 48 gold in 0.22 seconds
+
+25
+00:01:32,892 --> 00:01:35,206
+while the model only steps in when it counts.
+
+26
+00:01:35,206 --> 00:01:38,681
+Over-steering hurts: one run with 22 calls finished eighth.
+
+27
+00:01:39,520 --> 00:01:43,786
+Turn 11: 95 HP, 33 gold, completely uncontested.
+
+28
+00:01:43,786 --> 00:01:46,064
+One quick scan, and it stays hands-off.
+
+29
+00:01:46,760 --> 00:01:49,278
+Even after decoupling, our placements stalled.
+
+30
+00:01:49,278 --> 00:01:51,342
+Instead of tweaking prompts blindly
+
+31
+00:01:51,342 --> 00:01:53,734
+we built an 8-millisecond probe streaming all
+
+32
+00:01:53,734 --> 00:01:56,026
+eight players' boards and economy to the cloud.
+
+33
+00:01:56,026 --> 00:01:58,798
+Once it could see the whole lobby, everything clicked.
+
+34
+00:02:01,920 --> 00:02:03,146
+Turn 13 Augment!
+
+35
+00:02:03,146 --> 00:02:04,854
+No more random timeout picks
+
+36
+00:02:04,854 --> 00:02:09,922
+on-device Vision reads all three cards instantly, and the model locks in "Golden Destiny+".
+
+37
+00:02:11,360 --> 00:02:16,058
+Look at the chart below: a flat 95-HP lead while our gold climbs past 80.
+
+38
+00:02:16,058 --> 00:02:18,182
+That's two-layer coordination at work.
+
+39
+00:02:18,182 --> 00:02:21,130
+The native engine runs every shop and fight automatically
+
+40
+00:02:21,130 --> 00:02:23,978
+while the cloud model only wakes up at true turning points
+
+41
+00:02:23,978 --> 00:02:27,506
+opening pivots, Augment picks, and late-game level pushes.
+
+42
+00:02:27,506 --> 00:02:29,622
+And this match isn't a lucky outlier.
+
+43
+00:02:29,622 --> 00:02:35,214
+Across 23 live runs from v01 to v27, we went from dead-last touch control
+
+44
+00:02:35,214 --> 00:02:41,630
+to a 6.33 average in early builds, to a huge leap once we added lobby vision, card reading
+
+45
+00:02:41,630 --> 00:02:42,730
+and safety shields.
+
+46
+00:02:42,730 --> 00:02:49,262
+Over our last ten games, we averaged 2.80, hit Top 2 80% of the time, and won 30%
+
+47
+00:02:49,262 --> 00:02:52,097
+including a 3-HP comeback right before this win.
+
+48
+00:03:00,460 --> 00:03:04,650
+Turn 19, 70 gold in the bank—the model pushes Level 8 to press our lead.
+
+49
+00:03:04,650 --> 00:03:06,570
+Watch the live log on the right
+
+50
+00:03:06,570 --> 00:03:10,518
+our 8-millisecond Bankruptcy Shield releases control the moment we level
+
+51
+00:03:10,518 --> 00:03:11,639
+protecting our interest.
+
+52
+00:03:14,660 --> 00:03:16,318
+We cruise through the round at Level 8
+
+53
+00:03:16,318 --> 00:03:19,624
+holding first at 95 HP heading into our final Augment.
+
+54
+00:03:22,860 --> 00:03:25,210
+On-device Vision reads all three choices.
+
+55
+00:03:25,210 --> 00:03:28,554
+The model picks "Tons of Stats!" straight from our priority list
+
+56
+00:03:28,554 --> 00:03:31,673
+buffing the whole Dual Summon board and sealing our win condition.
+
+57
+00:03:34,160 --> 00:03:38,022
+With "Tons of Stats!" online, our Level-8 Dual Summon board takes over.
+
+58
+00:03:38,022 --> 00:03:43,070
+From Turn 20 to 22, we win three straight and stay on top at 95 HP.
+
+59
+00:03:43,070 --> 00:03:47,178
+On Turn 21, the native engine spends down to eight gold to stabilize
+
+60
+00:03:47,178 --> 00:03:49,586
+then bounces right back to 16 the next turn.
+
+61
+00:03:49,586 --> 00:03:53,211
+The cloud nails the big pivots; the engine keeps the snowball rolling.
+
+62
+00:04:01,160 --> 00:04:04,062
+Starting Turn 23, players begin dropping fast.
+
+63
+00:04:04,062 --> 00:04:10,826
+Seat 5 is the first out, while our 95-HP streak rockets our economy from 22 to 33, 45
+
+64
+00:04:10,826 --> 00:04:15,422
+and all the way to 63 gold by Turn 25 way ahead of the lobby.
+
+65
+00:04:15,422 --> 00:04:21,102
+On Turn 26, we finally run into a strong board and take 15 damage down to 80 HP
+
+66
+00:04:21,102 --> 00:04:23,678
+just as Seat 6 falls to leave six alive.
+
+67
+00:04:23,678 --> 00:04:27,466
+Turn 27 brings another tough loss down to 67 HP
+
+68
+00:04:27,466 --> 00:04:32,476
+yet look at the gold curve below: 66 gold untouched, zero panic-rolling.
+
+69
+00:04:44,160 --> 00:04:46,778
+Over the next five rounds, the lobby really heats up.
+
+70
+00:04:46,778 --> 00:04:51,186
+We rattle off two wins as Seats 7 and 2 are knocked out, locking in Top 4.
+
+71
+00:04:51,186 --> 00:04:55,062
+Even after taking 14 damage on Turn 31 down to 53 HP
+
+72
+00:04:55,062 --> 00:04:58,670
+we're sitting on a lobby-high 77 gold by Turn 32.
+
+73
+00:04:58,670 --> 00:05:04,138
+Zooming out for a second: this same design—rich context driving a closed set of actions
+
+74
+00:05:04,138 --> 00:05:08,378
+shines in real-world model routing, risk triage, and release gates
+
+75
+00:05:08,378 --> 00:05:10,706
+not twitch micro or open-ended writing.
+
+76
+00:05:10,706 --> 00:05:14,055
+Back to the match: 53 HP, 77 gold.
+
+77
+00:05:14,055 --> 00:05:14,853
+Endgame time.
+
+78
+00:05:21,320 --> 00:05:23,098
+Turn 33—the final call.
+
+79
+00:05:23,098 --> 00:05:26,036
+With 77 gold banked, the model pushes Level 9
+
+80
+00:05:26,036 --> 00:05:29,147
+and the shield instantly unlocks 62 gold for upgrades.
+
+81
+00:05:31,520 --> 00:05:34,570
+At Level 9, the native engine pours 60 gold into upgrades
+
+82
+00:05:34,570 --> 00:05:38,382
+knocking out Seats 4 and 1 in the same round to set up a 1v1 final!
+
+83
+00:05:38,382 --> 00:05:41,778
+Seat 3 is down to just 6 HP at Level 8 and looks finished
+
+84
+00:05:41,778 --> 00:05:46,950
+until they fight back hard, dropping us to 40 on Turn 34 and 26 on Turn 35.
+
+85
+00:05:46,950 --> 00:05:49,699
+Two straight losses—suddenly it's anyone's game.
+
+86
+00:05:58,760 --> 00:06:00,026
+Back to real-time speed.
+
+87
+00:06:00,026 --> 00:06:03,458
+Down to 26 HP and one gold after those two losses
+
+88
+00:06:03,458 --> 00:06:07,074
+our early health buffer and XP lead are finally about to pay off.
+
+89
+00:06:07,074 --> 00:06:12,674
+Watch the top bar: on Turn 36, we hit Level 10 naturally with 26 HP left.
+
+90
+00:06:12,674 --> 00:06:15,274
+Up two full units, we enter the final fight.
+
+91
+00:06:23,560 --> 00:06:28,078
+This final minute might look effortless, but the match was won long before this round.
+
+92
+00:06:28,078 --> 00:06:32,506
+On default local rules alone, we would've stalled in a double-contested opener.
+
+93
+00:06:32,506 --> 00:06:37,198
+Instead, this Level-10 board is the payoff of eight error-free calls.
+
+94
+00:06:37,198 --> 00:06:41,226
+Turn 3: scouting the lobby and pivoting into open Dual Summon.
+
+95
+00:06:41,226 --> 00:06:44,070
+Turn 7: locking in 50-gold interest.
+
+96
+00:06:44,070 --> 00:06:48,909
+Turns 9 and 11: reading all eight boards and stepping back to protect our tempo.
+
+97
+00:06:48,909 --> 00:06:55,136
+Turns 13 and 20: using on-device Vision to lock "Golden Destiny+" and "Tons of Stats!".
+
+98
+00:06:55,136 --> 00:07:00,372
+And Turns 19 and 33: nailing the exact windows to push Level 8 and Level 9
+
+99
+00:07:00,372 --> 00:07:02,790
+building the Level-10 army you're seeing right now.
+
+100
+00:07:05,070 --> 00:07:06,612
+Watch this final fight
+
+101
+00:07:06,612 --> 00:07:11,517
+ten units spread across the board, two champions up and boosted by team-wide stats.
+
+102
+00:07:11,517 --> 00:07:14,366
+Our frontline holds, the backline melts through
+
+103
+00:07:14,366 --> 00:07:20,321
+wave after wave of summons floods the arena, and Seat 3's last six HP drops to zero!
+
+104
+00:07:28,640 --> 00:07:29,534
+Seat 3 is out!
+
+105
+00:07:29,534 --> 00:07:34,300
+Turn 37, Level 10, 26 HP—first place is ours!
+
+106
+00:07:35,460 --> 00:07:36,914
+AI steers the strategy.
+
+107
+00:07:36,914 --> 00:07:38,646
+The engine executes at speed.
+
+108
+00:07:38,646 --> 00:07:40,274
+That's decision intelligence.
